@@ -1,63 +1,445 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Umme Rubaiya Tanha </title>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Portfolio of Umme Rubaiya Tanha">
+  <title>Umme Rubaiya Tanha | Web Developer , Researcher & UI/UX Designer</title>
 
-    <script src="https://cdn.tailwindcss.com"></script>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 
-    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&family=Playfair+Display:wght@600;700;800&display=swap" rel="stylesheet">
-
-    <script>
-        tailwind.config = {
-            theme: {
-                extend: {
-                    fontFamily: {
-                        sans: ['Poppins', 'sans-serif']
-                    },
-                    keyframes: {
-                        fadeIn: {
-                            '0%': { opacity: '0', transform: 'translateY(20px)' },
-                            '100%': { opacity: '1', transform: 'translateY(0)' }
-                        }
-                    },
-                    animation: {
-                        fadeIn: 'fadeIn 0.8s ease-in forwards'
-                    }
-                }
-            }
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['DM Sans', 'sans-serif'],
+            display: ['Manrope', 'sans-serif']
+          },
+          colors: {
+            ink: '#172033',
+            muted: '#64748b',
+            accent: '#3157d5',
+            accentLight: '#edf2ff'
+          },
+          boxShadow: {
+            soft: '0 12px 40px rgba(15, 23, 42, 0.07)'
+          }
         }
-    </script>
-    <style>
-        html {
-            scroll-behavior: smooth;
-        }
-    </style>
+      }
+    };
+  </script>
+  <style>
+    html { scroll-behavior: smooth; scroll-padding-top: 90px; }
+    body { font-family: 'DM Sans', sans-serif; }
+    .font-display { font-family: 'Manrope', sans-serif; }
+    .hero-grid {
+      background-image: radial-gradient(#cbd5e1 0.7px, transparent 0.7px);
+      background-size: 18px 18px;
+    }
+    .project-card img { transition: transform .55s ease; }
+    .project-card:hover img { transform: scale(1.045); }
+    .nav-link.active { color: #3157d5; }
+    .section-label { letter-spacing: .16em; }
+
+    /* Dark mode */
+    body.dark-mode { background:#0b1220 !important; color:#e5e7eb !important; }
+    body.dark-mode header,
+    body.dark-mode footer,
+    body.dark-mode #about,
+    body.dark-mode #publications { background:#111827 !important; border-color:#263244 !important; }
+    body.dark-mode .hero-grid { background-image:radial-gradient(#334155 0.7px, transparent 0.7px); }
+    body.dark-mode .project-card,
+    body.dark-mode #home .relative > .relative,
+    body.dark-mode #publications article { background:#111827 !important; border-color:#334155 !important; color:#e5e7eb !important; }
+    body.dark-mode #navLinks { background:#111827 !important; border-color:#334155 !important; }
+    body.dark-mode .nav-link { color:#cbd5e1 !important; }
+    body.dark-mode .nav-link:hover,
+    body.dark-mode .nav-link.active { color:#93c5fd !important; }
+    body.dark-mode .text-ink { color:#f1f5f9 !important; }
+    body.dark-mode .text-slate-700,
+    body.dark-mode .text-slate-600 { color:#cbd5e1 !important; }
+    body.dark-mode .text-slate-500,
+    body.dark-mode .text-slate-400 { color:#94a3b8 !important; }
+    body.dark-mode .border-slate-100,
+    body.dark-mode .border-slate-200,
+    body.dark-mode .border-slate-300 { border-color:#334155 !important; }
+    body.dark-mode .bg-white,
+    body.dark-mode .bg-\\[\\#fbfcff\\],
+    body.dark-mode .bg-slate-50 { background:#172235 !important; }
+    body.dark-mode .skill { background:#172235; border-color:#334155; color:#cbd5e1; }
+    body.dark-mode .tag { background:#1e3a5f; color:#bfdbfe; }
+    body.dark-mode #contact .rounded-2xl.bg-white { background:#172235 !important; color:#e5e7eb !important; }
+    body.dark-mode #contact label { color:#cbd5e1 !important; }
+    body.dark-mode #contact input,
+    body.dark-mode #contact textarea { background:#0f172a !important; border-color:#334155 !important; color:#f1f5f9 !important; }
+    body.dark-mode #contact input::placeholder,
+    body.dark-mode #contact textarea::placeholder { color:#64748b; }
+    body.dark-mode #themeToggle { background:#172235; border-color:#475569; color:#fbbf24; }
+    @media (max-width:767px) {
+      #navLinks { z-index:60; }
+    }
+  </style>
 </head>
 
-<body class="bg-gradient-to-br from-slate-50 via-white to-slate-50 text-gray-900 font-sans">
+<body class="bg-[#fbfcff] text-ink antialiased">
 
-   <nav class="sticky top-0 z-50 backdrop-blur-md bg-white/80 border-b border-gray-200/50">
-    
-    <div class="max-w-6xl mx-auto px-4 md:px-6 py-4 flex justify-between items-center">
+  <!-- Navigation -->
+  <header class="sticky top-0 z-50 border-b border-slate-200/80 bg-white/90 backdrop-blur-xl">
+    <nav class="mx-auto flex max-w-7xl items-center justify-between px-5 py-4 lg:px-8" aria-label="Main navigation">
+      <a href="#home" class="font-display text-xl font-extrabold tracking-tight text-ink">Umme Rubaiya Tanha<span class="text-accent"></span></a>
 
-        <!-- Logo -->
-        <a href="#home"
-           class="text-lg md:text-xl font-bold bg-gradient-to-r from-blue-600 to-purple-600 bg-clip-text text-transparent">
-            URT
-        </a>
+      <button id="menuButton" class="rounded-lg border border-slate-200 p-2 text-slate-700 md:hidden" aria-label="Toggle navigation" aria-expanded="false">
+        <svg class="h-5 w-5" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+          <path stroke-linecap="round" d="M4 7h16M4 12h16M4 17h16"/>
+        </svg>
+      </button>
 
-        <!-- Nav Links -->
-        <div class="flex flex-wrap justify-center gap-2 sm:gap-4 md:gap-8 text-xs sm:text-sm md:text-base">
-            <a href="#home" class="font-medium text-blue-600 hover:text-blue-700">Home</a>
-            <a href="#about" class="font-medium text-gray-700 hover:text-gray-900">About</a>
-            <a href="#projects" class="font-medium text-gray-700 hover:text-gray-900">Projects</a>
-            <a href="#publications" class="font-medium text-gray-700 hover:text-gray-900">Publications</a>
-            <a href="#contact" class="font-medium text-gray-700 hover:text-gray-900">Contact</a>
+      <div id="navLinks" class="hidden absolute left-0 right-0 top-full flex-col gap-1 border-b border-slate-200 bg-white p-5 shadow-lg md:static md:flex md:flex-row md:items-center md:gap-8 md:border-0 md:bg-transparent md:p-0 md:shadow-none">
+        <a class="nav-link py-2 text-sm font-medium text-slate-600 transition hover:text-accent" href="#home">Home</a>
+        <a class="nav-link py-2 text-sm font-medium text-slate-600 transition hover:text-accent" href="#about">About</a>
+        <a class="nav-link py-2 text-sm font-medium text-slate-600 transition hover:text-accent" href="#projects">Projects</a>
+        <a class="nav-link py-2 text-sm font-medium text-slate-600 transition hover:text-accent" href="#publications">Publications</a>
+        <a class="nav-link py-2 text-sm font-medium text-slate-600 transition hover:text-accent" href="#contact">Contact</a>
+        <a href="#contact" class="mt-2 rounded-full bg-accent px-5 py-2.5 text-center text-sm font-semibold text-white transition hover:bg-blue-800 md:mt-0">Let's talk</a>
+      </div>
+      <button id="themeToggle" type="button" class="ml-3 inline-flex h-10 w-10 shrink-0 items-center justify-center rounded-full border border-slate-200 bg-white text-slate-700 transition hover:border-accent hover:text-accent" aria-label="Switch to dark mode" title="Switch to dark mode">
+        <svg id="themeIcon" class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M20.5 15.5A8.5 8.5 0 0 1 8.5 3.5 8.5 8.5 0 1 0 20.5 15.5Z"/>
+        </svg>
+      </button>
+    </nav>
+  </header>
+
+  <main>
+    <!-- Hero -->
+    <section id="home" class="relative overflow-hidden">
+      <div class="hero-grid absolute inset-0 opacity-40"></div>
+      <div class="relative mx-auto grid max-w-7xl items-center gap-12 px-5 py-24 md:py-32 lg:grid-cols-[1.25fr_.75fr] lg:px-8">
+        <div class="max-w-3xl">
+          <p class="section-label mb-6 text-xs font-bold uppercase text-accent">UI/UX Designer · Web Developer · CSE Graduate</p>
+          <h1 class="font-display text-4xl font-extrabold leading-[1.15] tracking-tight text-ink sm:text-5xl lg:text-6xl">
+            Designing thoughtful experiences.<br>
+            <span class="text-accent">Building useful products.</span>
+          </h1>
+          <p class="mt-7 max-w-2xl text-base leading-8 text-slate-600 md:text-lg">
+            Hi, I'm Umme Rubaiya Tanha. I combine user-centred design with a technical background to create clear, accessible and engaging digital experiences.
+          </p>
+          <div class="mt-9 flex flex-wrap gap-3">
+            <a href="#projects" class="rounded-full bg-accent px-7 py-3.5 text-sm font-semibold text-white shadow-lg shadow-blue-200 transition hover:-translate-y-0.5 hover:bg-blue-800">Explore my work <span aria-hidden="true">↗</span></a>
+            <a href="cv_Umme-Rubaiya-Tanha.pdf" target="_blank" rel="noopener" class="rounded-full border border-slate-300 bg-white px-7 py-3.5 text-sm font-semibold text-slate-700 transition hover:border-accent hover:text-accent">View résumé</a>
+          </div>
+          <div class="mt-12 flex flex-wrap gap-x-8 gap-y-3 text-sm text-slate-500">
+            <span class="flex items-center gap-2"><span class="h-2 w-2 rounded-full bg-emerald-500"></span> Based in Chattogram, Bangladesh</span>
+            <span>Open to opportunities</span>
+          </div>
         </div>
 
+        <div class="relative mx-auto w-full max-w-sm">
+          <div class="absolute -inset-5 rounded-[2rem] bg-gradient-to-br from-blue-100 via-indigo-50 to-violet-100 blur-2xl"></div>
+          <div class="relative rounded-[2rem] border border-white bg-white p-7 shadow-soft">
+            <div class="flex items-center justify-between">
+              <span class="text-xs font-bold uppercase tracking-[.18em] text-slate-400">What I do</span>
+              <span class="rounded-full bg-emerald-50 px-3 py-1 text-xs font-semibold text-emerald-700">Creative + Technical</span>
+            </div>
+            <div class="mt-8 space-y-6">
+              <div class="flex gap-4">
+                <div class="flex h-12 w-12 shrink-0 items-center justify-center rounded-2xl bg-blue-50 text-xl">✳</div>
+                <div><h2 class="font-display font-bold">Web Development</h2><p class="mt-1 text-sm leading-6 text-slate-500">Research, wireframes, interfaces and prototypes.</p></div>
+              </div>
+              <div class="flex gap-4">
+                <div class="flex h-12 w-12 shrink-0 items-center justify-center rounded-2xl bg-violet-50 text-xl">⌘</div>
+                <div><h2 class="font-display font-bold">UI/UX Design</h2><p class="mt-1 text-sm leading-6 text-slate-500">Responsive websites and full-stack applications.</p></div>
+              </div>
+              <div class="flex gap-4">
+                <div class="flex h-12 w-12 shrink-0 items-center justify-center rounded-2xl bg-amber-50 text-xl">⌁</div>
+                <div><h2 class="font-display font-bold">Research</h2><p class="mt-1 text-sm leading-6 text-slate-500">Applied machine learning and computer vision.</p></div>
+              </div>
+            </div>
+            <div class="mt-8 border-t border-slate-100 pt-5 text-sm text-slate-500">Curious by nature. Focused on continuous learning.</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- About -->
+    <section id="about" class="border-y border-slate-100 bg-white py-20 md:py-24">
+      <div class="mx-auto grid max-w-7xl gap-12 px-5 lg:grid-cols-[.75fr_1.25fr] lg:px-8">
+        <div>
+          <p class="section-label text-xs font-bold uppercase text-accent">A little about me</p>
+          <h2 class="font-display mt-4 text-3xl font-extrabold tracking-tight md:text-4xl">About me</h2>
+          <p class="mt-4 max-w-sm leading-7 text-slate-500">A design-minded developer with a background in computer science.</p>
+        </div>
+        <div>
+          <p class="text-base leading-8 text-slate-600">
+           I am a Computer Science and Engineering graduate from International Islamic University Chittagong (IIUC), with interests in web development, UI/UX design, and research. I enjoy exploring new technologies, solving problems, and turning ideas into practical solutions.
+
+I have hands-on experience working on web development projects, designing user-friendly interfaces using Figma, and conducting research in areas of computer science. Alongside these interests, I also enjoy teaching and sharing knowledge with others, as I find it rewarding to help people learn and grow.
+
+I am always eager to learn new skills, explore new ideas, and take on opportunities that help me grow both personally and professionally. </p>
+          <p class="mt-5 text-base leading-8 text-slate-600">
+            I also have a foundation in web development, which helps me understand how designs can be translated into working products. Alongside design and development, I have contributed to published IEEE research on machine learning and deep learning applications. I value thoughtful problem-solving, continuous learning and building work that is useful to people.
+          </p>
+
+          <div class="mt-10 grid gap-8 sm:grid-cols-2">
+            <div>
+              <h3 class="font-display text-sm font-bold uppercase tracking-wider text-ink">Design skills</h3>
+              <div class="mt-4 flex flex-wrap gap-2">
+                <span class="skill">UI/UX Design</span><span class="skill">Figma</span><span class="skill">Wireframing</span><span class="skill">Prototyping</span><span class="skill">User Research</span><span class="skill">Visual Design</span>
+              </div>
+            </div>
+            <div>
+              <h3 class="font-display text-sm font-bold uppercase tracking-wider text-ink">Development & tools</h3>
+              <div class="mt-4 flex flex-wrap gap-2">
+                <span class="skill">HTML</span><span class="skill">CSS</span><span class="skill">JavaScript</span><span class="skill">React</span><span class="skill">Node.js</span><span class="skill">Express</span><span class="skill">MongoDB</span><span class="skill">GitHub</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Projects -->
+    <section id="projects" class="py-20 md:py-24">
+      <div class="mx-auto max-w-7xl px-5 lg:px-8">
+        <div class="max-w-2xl">
+          <p class="section-label text-xs font-bold uppercase text-accent">Selected work</p>
+          <h2 class="font-display mt-4 text-3xl font-extrabold tracking-tight md:text-4xl">Projects</h2>
+          <p class="mt-4 leading-7 text-slate-500">A selection of design and development work. Each project reflects a different way I approach problems, users and technology.</p>
+        </div>
+
+        <!-- UI/UX projects -->
+        <div class="mt-14">
+          <div class="mb-7 flex flex-wrap items-end justify-between gap-3">
+            <div><p class="text-xs font-bold uppercase tracking-[.16em] text-accent">01 / Design</p><h3 class="font-display mt-2 text-2xl font-bold">UI/UX Design</h3></div>
+            <a href="https://www.behance.net/umme_rubaiya_tanha" target="_blank" rel="noopener" class="text-sm font-semibold text-accent hover:underline">More on Behance ↗</a>
+          </div>
+
+          <div class="grid gap-6 sm:grid-cols-2 xl:grid-cols-3">
+            <!-- DocHub -->
+            <article class="project-card overflow-hidden rounded-2xl border border-slate-200 bg-white transition duration-300 hover:-translate-y-1 hover:shadow-soft">
+              <div class="h-52 overflow-hidden bg-blue-50"><img src="DocHub.png" alt="DocHub doctor appointment and queue management app design" class="h-full w-full object-cover" loading="lazy"></div>
+              <div class="p-6">
+                <div class="flex flex-wrap gap-2"><span class="tag">Case study</span><span class="tag">Mobile app</span></div>
+                <h4 class="mt-4 font-display text-lg font-bold">DocHub — Doctor Appointment & Queue App</h4>
+                <p class="mt-3 text-sm leading-6 text-slate-500">A mobile app concept for booking in-person or online doctor appointments and tracking hospital queues. The flow covers onboarding, booking, live queue updates, consultation, chat and profile.</p>
+                <a href="https://www.behance.net/gallery/258740373/DocHub-Doctor-Appointment-Live-Queue-Management-App" target="_blank" rel="noopener" class="mt-5 inline-flex text-sm font-bold text-accent hover:underline">View ↗</a>
+              </div>
+            </article>
+
+            <!-- HomeFind -->
+            <article class="project-card overflow-hidden rounded-2xl border border-slate-200 bg-white transition duration-300 hover:-translate-y-1 hover:shadow-soft">
+              <div class="h-52 overflow-hidden bg-indigo-50"><img src="p4.jpg" alt="HomeFind home rental app design" class="h-full w-full object-cover" loading="lazy"></div>
+              <div class="p-6">
+                <div class="flex flex-wrap gap-2"><span class="tag">Case study</span><span class="tag">Mobile app</span></div>
+                <h4 class="mt-4 font-display text-lg font-bold">HomeFind — Home Rental App</h4>
+                <p class="mt-3 text-sm leading-6 text-slate-500">A user-centred rental app concept for renters and landlords in Bangladesh, covering user research, wireframes, prototypes and high-fidelity screens.</p>
+                <a href="https://www.behance.net/gallery/236787007/HomeFind-UIUX-Case-Study-on-Home-Rental-App" target="_blank" rel="noopener" class="mt-5 inline-flex text-sm font-bold text-accent hover:underline">View ↗</a>
+              </div>
+            </article>
+
+            <!-- Bread Basket -->
+            <article class="project-card overflow-hidden rounded-2xl border border-slate-200 bg-white transition duration-300 hover:-translate-y-1 hover:shadow-soft">
+              <div class="h-52 overflow-hidden bg-amber-50"><img src="Bread_Basket.png" alt="Bread Basket bakery landing page design" class="h-full w-full object-cover" loading="lazy"></div>
+              <div class="p-6">
+                <div class="flex flex-wrap gap-2"><span class="tag">Landing page</span><span class="tag">Web design</span></div>
+                <h4 class="mt-4 font-display text-lg font-bold">Bread Basket — Bakery Landing Page</h4>
+                <p class="mt-3 text-sm leading-6 text-slate-500">A responsive landing page concept for a local bakery, focusing on visual hierarchy, product imagery and clear calls to action.</p>
+                <a href="https://www.behance.net/gallery/248240877/Bread-Basket-Local-Bakery-Landing-Page-UI-Design" target="_blank" rel="noopener" class="mt-5 inline-flex text-sm font-bold text-accent hover:underline">View ↗</a>
+              </div>
+            </article>
+
+            <!-- Hok Studio -->
+            <article class="project-card overflow-hidden rounded-2xl border border-slate-200 bg-white transition duration-300 hover:-translate-y-1 hover:shadow-soft">
+              <div class="h-52 overflow-hidden bg-violet-50"><img src="Hok_Studio.jpg" alt="Hok Studio digital agency landing page" class="h-full w-full object-cover" loading="lazy"></div>
+              <div class="p-6">
+                <div class="flex flex-wrap gap-2"><span class="tag">Landing page</span><span class="tag">Web design</span></div>
+                <h4 class="mt-4 font-display text-lg font-bold">Hok Studio — Agency Landing Page</h4>
+                <p class="mt-3 text-sm leading-6 text-slate-500">A digital agency landing page concept using considered typography, a consistent visual direction and a clear presentation of services.</p>
+                <a href="https://www.behance.net/gallery/248161605/Hok-Studio-Digital-Agency-Landing-Page-UI-Design" target="_blank" rel="noopener" class="mt-5 inline-flex text-sm font-bold text-accent hover:underline">View ↗</a>
+              </div>
+            </article>
+
+            <!-- Telehealth -->
+            <article class="project-card overflow-hidden rounded-2xl border border-slate-200 bg-white transition duration-300 hover:-translate-y-1 hover:shadow-soft">
+              <div class="h-52 overflow-hidden bg-cyan-50"><img src="Meridian.png" alt="Telehealth landing page design" class="h-full w-full object-cover" loading="lazy"></div>
+              <div class="p-6">
+                <div class="flex flex-wrap gap-2"><span class="tag">Landing page</span><span class="tag">Healthcare</span></div>
+                <h4 class="mt-4 font-display text-lg font-bold">Telehealth Landing Page</h4>
+                <p class="mt-3 text-sm leading-6 text-slate-500">A healthcare landing page concept designed to make online care feel approachable, with a clear content structure and responsive layout.</p>
+                <a href="https://www.behance.net/gallery/256358907/Modern-Healthcare-Landing-Page" target="_blank" rel="noopener" class="mt-5 inline-flex text-sm font-bold text-accent hover:underline">View ↗</a>
+              </div>
+            </article>
+
+            <!-- Railway -->
+            <article class="project-card overflow-hidden rounded-2xl border border-slate-200 bg-white transition duration-300 hover:-translate-y-1 hover:shadow-soft">
+              <div class="h-52 overflow-hidden bg-slate-100"><img src="Webdesign.jpg" alt="Bangladesh Railway ticket booking redesign" class="h-full w-full object-cover" loading="lazy"></div>
+              <div class="p-6">
+                <div class="flex flex-wrap gap-2"><span class="tag">Redesign</span><span class="tag">Web design</span></div>
+                <h4 class="mt-4 font-display text-lg font-bold">Bangladesh Railway — Website Redesign</h4>
+                <p class="mt-3 text-sm leading-6 text-slate-500">A redesign concept for the online ticket booking experience, with a focus on clarity, usability and a more straightforward booking flow.</p>
+                <a href="https://www.figma.com/design/q94X2wA6mXQCwoRoaBcFo4/Page-1?node-id=990-2129&t=yVUiCF2PHsD4dEVz-1" target="_blank" rel="noopener" class="mt-5 inline-flex text-sm font-bold text-accent hover:underline">View ↗</a>
+              </div>
+            </article>
+
+            <!-- TDS -->
+            <article class="project-card overflow-hidden rounded-2xl border border-slate-200 bg-white transition duration-300 hover:-translate-y-1 hover:shadow-soft">
+              <div class="h-52 overflow-hidden bg-slate-100"><img src="Dashboard.png" alt="TDS News editorial dashboard design" class="h-full w-full object-cover" loading="lazy"></div>
+              <div class="p-6">
+                <div class="flex flex-wrap gap-2"><span class="tag">Dashboard</span><span class="tag">UI/UX</span></div>
+                <h4 class="mt-4 font-display text-lg font-bold">TDS News — Editorial Dashboard</h4>
+                <p class="mt-3 text-sm leading-6 text-slate-500">A dashboard concept for editorial teams to manage content, review performance and understand audience engagement through organised data.</p>
+                <a href="https://www.figma.com/design/q94X2wA6mXQCwoRoaBcFo4/Page-1?node-id=549-32&t=XEcAZMYMmdBsn4j5-1" target="_blank" rel="noopener" class="mt-5 inline-flex text-sm font-bold text-accent hover:underline">View ↗</a>
+              </div>
+            </article>
+          </div>
+        </div>
+
+        <!-- Web development projects -->
+        <div class="mt-20">
+          <div class="mb-7">
+            <p class="text-xs font-bold uppercase tracking-[.16em] text-accent">02 / Development</p>
+            <h3 class="font-display mt-2 text-2xl font-bold">Web Development</h3>
+            <p class="mt-2 max-w-2xl text-sm leading-6 text-slate-500">Working applications that demonstrate front-end development, back-end logic and practical problem-solving.</p>
+          </div>
+
+          <div class="grid gap-6 md:grid-cols-2">
+            <!-- Job portal -->
+            <article class="project-card grid overflow-hidden rounded-2xl border border-slate-200 bg-white transition duration-300 hover:-translate-y-1 hover:shadow-soft md:grid-cols-[.9fr_1.1fr]">
+              <div class="min-h-56 overflow-hidden bg-indigo-50 md:min-h-full"><img src="jobportal.png" alt="Job Portal Platform interface" class="h-full w-full object-cover" loading="lazy"></div>
+              <div class="p-6 md:p-7">
+                <div class="flex flex-wrap gap-2"><span class="tag">Full-stack</span><span class="tag">MERN stack</span></div>
+                <h4 class="mt-4 font-display text-xl font-bold">Job Portal Platform</h4>
+                <p class="mt-3 text-sm leading-6 text-slate-500">A full-stack job portal connecting job seekers and employers. Includes user registration and login, role-based access, job browsing and filtering, employer job posting, applications and separate dashboards.</p>
+                <p class="mt-4 text-xs font-semibold text-slate-400">MongoDB · Express.js · React · Node.js · JWT</p>
+                <a href="https://job-portal-platform-kvva.onrender.com" target="_blank" rel="noopener" class="mt-5 inline-flex text-sm font-bold text-accent hover:underline">Visit live project ↗</a>
+              </div>
+            </article>
+
+            <!-- Hangman -->
+            <article class="project-card grid overflow-hidden rounded-2xl border border-slate-200 bg-white transition duration-300 hover:-translate-y-1 hover:shadow-soft md:grid-cols-[.9fr_1.1fr]">
+              <div class="min-h-56 overflow-hidden bg-amber-50 md:min-h-full"><img src="hangman.png" alt="Hangman word game screenshot" class="h-full w-full object-cover" loading="lazy" onerror="this.style.display='none'"></div>
+              <div class="p-6 md:p-7">
+                <div class="flex flex-wrap gap-2"><span class="tag">Web application</span><span class="tag">Game</span></div>
+                <h4 class="mt-4 font-display text-xl font-bold">Hangman — Word Game</h4>
+                <p class="mt-3 text-sm leading-6 text-slate-500">A browser-based word game with three difficulty levels, a large word bank, a point-based hint system, win and game-over screens, and a combined player leaderboard.</p>
+                <p class="mt-4 text-xs font-semibold text-slate-400">Node.js · Express.js · MySQL · Bootstrap 5</p>
+                <a href="https://github.com/urt123/Hangman_Game" target="_blank" rel="noopener" class="mt-5 inline-flex text-sm font-bold text-accent hover:underline">Visit live project ↗</a>
+            
+              </div>
+            </article>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Publications -->
+    <section id="publications" class="border-y border-slate-100 bg-white py-20 md:py-24">
+      <div class="mx-auto max-w-7xl px-5 lg:px-8">
+        <div class="max-w-2xl">
+          <p class="section-label text-xs font-bold uppercase text-accent">Research work</p>
+          <h2 class="font-display mt-4 text-3xl font-extrabold tracking-tight md:text-4xl">Research & Publications</h2>
+          <p class="mt-4 leading-7 text-slate-500">Published research in computer vision, machine learning, and deep learning applications.</p>
+        </div>
+
+        <div class="mt-10 space-y-5">
+          <article class="rounded-2xl border border-slate-200 bg-[#fbfcff] p-6 md:p-8">
+            <div class="flex flex-wrap items-center gap-2"><span class="tag">IEEE QPAIN 2026</span><span class="tag">Published</span></div>
+            <h3 class="mt-4 font-display text-lg font-bold leading-7">A Lightweight Feature Fusion and Attention-Based Network with Geometric Calibration for Robust Eye State Detection</h3>
+            <p class="mt-3 text-sm leading-6 text-slate-500"><strong class="text-slate-700">Authors:</strong> Umme Rubaiya Tanha, Sadia Mehanaz Humaira, Sultana Akter, Zinia Sultana.</p>
+            <p class="mt-3 text-sm leading-6 text-slate-600">A lightweight eye-state detection approach combining feature fusion, attention mechanisms and geometric calibration for robust detection.</p>
+            <a href="https://doi.org/10.1109/QPAIN69676.2026.11545781" target="_blank" rel="noopener" class="mt-5 inline-flex text-sm font-bold text-accent hover:underline">Read on IEEE Xplore ↗</a>
+          </article>
+
+          <article class="rounded-2xl border border-slate-200 bg-[#fbfcff] p-6 md:p-8">
+            <div class="flex flex-wrap items-center gap-2"><span class="tag">IEEE QPAIN 2026</span><span class="tag">Published</span></div>
+            <h3 class="mt-4 font-display text-lg font-bold leading-7">Comparative Analysis of Machine Learning and Deep Learning Models for Stress Level Prediction</h3>
+            <p class="mt-3 text-sm leading-6 text-slate-500"><strong class="text-slate-700">Authors:</strong> Nafisa Nawar, Jebanur Rashid Chowdhury, Umme Rubaiya Tanha, Jannatul Adon Joha, Sumaiya Islam, Mohammad Mahadi Hassan.</p>
+            <p class="mt-3 text-sm leading-6 text-slate-600">A comparative study evaluating machine learning and deep learning models for stress-level prediction.</p>
+            <a href="https://doi.org/10.1109/QPAIN69676.2026.11546013" target="_blank" rel="noopener" class="mt-5 inline-flex text-sm font-bold text-accent hover:underline">Read on IEEE Xplore ↗</a>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Contact -->
+    <section id="contact" class="py-20 md:py-24">
+      <div class="mx-auto max-w-7xl px-5 lg:px-8">
+        <div class="rounded-[2rem] bg-ink p-8 text-white md:p-12 lg:p-16">
+          <div class="grid gap-12 lg:grid-cols-[.9fr_1.1fr]">
+            <div>
+              <p class="section-label text-xs font-bold uppercase text-blue-300">Get in touch</p>
+              <h2 class="font-display mt-4 text-3xl font-extrabold leading-tight md:text-4xl">Have a project or opportunity in mind?</h2>
+              <p class="mt-5 max-w-md leading-7 text-slate-300">I'd be happy to connect, discuss ideas and explore opportunities to work together.</p>
+
+              <div class="mt-9 space-y-5 text-sm">
+                <div><p class="text-xs text-slate-400">Email</p><a class="mt-1 inline-block font-semibold hover:text-blue-300" href="mailto:ummerubaiya667@gmail.com">ummerubaiya667@gmail.com</a></div>
+                <div><p class="text-xs text-slate-400">Phone</p><a class="mt-1 inline-block font-semibold hover:text-blue-300" href="tel:+8801944971044">+880 1944-971044</a></div>
+                <div><p class="text-xs text-slate-400">Location</p><p class="mt-1 font-semibold">Chattogram, Bangladesh</p></div>
+              </div>
+
+              <div class="mt-9 flex flex-wrap gap-3">
+                <a href="https://github.com/urt123" target="_blank" rel="noopener" class="social-link">GitHub ↗</a>
+                <a href="https://www.linkedin.com/in/umme-rubaiya-tanha" target="_blank" rel="noopener" class="social-link">LinkedIn ↗</a>
+                <a href="https://www.behance.net/umme_rubaiya_tanha" target="_blank" rel="noopener" class="social-link">Behance ↗</a>
+              </div>
+            </div>
+
+            <div class="rounded-2xl bg-white p-6 text-ink md:p-8">
+              <h3 class="font-display text-xl font-bold">Send me a message</h3>
+              <p class="mt-2 text-sm text-slate-500">Fill out the form and your email app will open with the message ready to send.</p>
+              <form id="contactForm" class="mt-7 space-y-5">
+                <div>
+                  <label for="name" class="mb-2 block text-sm font-semibold text-slate-700">Your name</label>
+                  <input id="name" name="name" type="text" required autocomplete="name" class="w-full rounded-xl border border-slate-200 bg-slate-50 px-4 py-3 text-sm outline-none transition focus:border-accent focus:bg-white" placeholder="Enter your name">
+                </div>
+                <div>
+                  <label for="email" class="mb-2 block text-sm font-semibold text-slate-700">Email address</label>
+                  <input id="email" name="email" type="email" required autocomplete="email" class="w-full rounded-xl border border-slate-200 bg-slate-50 px-4 py-3 text-sm outline-none transition focus:border-accent focus:bg-white" placeholder="you@example.com">
+                </div>
+                <div>
+                  <label for="message" class="mb-2 block text-sm font-semibold text-slate-700">Message</label>
+                  <textarea id="message" name="message" rows="4" required class="w-full resize-y rounded-xl border border-slate-200 bg-slate-50 px-4 py-3 text-sm outline-none transition focus:border-accent focus:bg-white" placeholder="How can I help?"></textarea>
+                </div>
+                <button type="submit" class="w-full rounded-full bg-accent px-6 py-3.5 text-sm font-bold text-white transition hover:bg-blue-800">Open email to send message ↗</button>
+                <p id="formMessage" class="text-xs text-slate-500" role="status"></p>
+              </form>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="border-t border-slate-200 bg-white py-7">
+    <div class="mx-auto flex max-w-7xl flex-col gap-2 px-5 text-center text-xs text-slate-500 sm:flex-row sm:items-center sm:justify-between sm:text-left lg:px-8">
+      <p>© <span id="year"></span> Umme Rubaiya Tanha. All rights reserved.</p>
+      <a href="#home" class="font-semibold text-accent hover:underline">Back to top ↑</a>
     </div>
+<<<<<<< HEAD
+  </footer>
+
+  <style>
+    .skill { display:inline-flex; border:1px solid #e2e8f0; background:#fff; color:#475569; border-radius:999px; padding:7px 12px; font-size:12px; font-weight:600; }
+    .tag { display:inline-flex; border-radius:999px; background:#edf2ff; color:#3157d5; padding:5px 10px; font-size:10px; font-weight:700; letter-spacing:.04em; }
+    .social-link { display:inline-flex; border:1px solid rgba(255,255,255,.22); border-radius:999px; padding:9px 14px; font-size:12px; font-weight:600; color:#e2e8f0; transition:.2s; }
+    .social-link:hover { background:rgba(255,255,255,.12); color:white; }
+  </style>
+
+  <script>
+    // Mobile navigation
+    const menuButton = document.getElementById('menuButton');
+    const navLinks = document.getElementById('navLinks');
+
+    menuButton.addEventListener('click', () => {
+      const isOpen = !navLinks.classList.contains('hidden');
+      navLinks.classList.toggle('hidden');
+      navLinks.classList.toggle('flex');
+      menuButton.setAttribute('aria-expanded', String(!isOpen));
+=======
 
 </nav>
 
@@ -763,8 +1145,66 @@
                 activeLink.classList.add('text-blue-600');
             }
         }
+>>>>>>> 546f9688b8abd56ecba645b99dc8a31805d15870
     });
-</script>
 
+    navLinks.querySelectorAll('a').forEach(link => {
+      link.addEventListener('click', () => {
+        if (window.innerWidth < 768) {
+          navLinks.classList.add('hidden');
+          navLinks.classList.remove('flex');
+          menuButton.setAttribute('aria-expanded', 'false');
+        }
+      });
+    });
+
+    // Dark mode toggle (remembers the visitor's choice on this device)
+    const themeToggle = document.getElementById('themeToggle');
+    const themeIcon = document.getElementById('themeIcon');
+    const savedTheme = localStorage.getItem('urt-portfolio-theme');
+    if (savedTheme === 'dark') document.body.classList.add('dark-mode');
+
+    function updateThemeButton() {
+      const isDark = document.body.classList.contains('dark-mode');
+      themeToggle.setAttribute('aria-label', isDark ? 'Switch to light mode' : 'Switch to dark mode');
+      themeToggle.setAttribute('title', isDark ? 'Switch to light mode' : 'Switch to dark mode');
+      themeIcon.innerHTML = isDark
+        ? '<circle cx="12" cy="12" r="4"/><path stroke-linecap="round" d="M12 2v2m0 16v2M4.93 4.93l1.42 1.42m11.3 11.3 1.42 1.42M2 12h2m16 0h2M4.93 19.07l1.42-1.42m11.3-11.3 1.42-1.42"/>'
+        : '<path stroke-linecap="round" stroke-linejoin="round" d="M20.5 15.5A8.5 8.5 0 0 1 8.5 3.5 8.5 8.5 0 1 0 20.5 15.5Z"/>';
+    }
+    updateThemeButton();
+    themeToggle.addEventListener('click', () => {
+      document.body.classList.toggle('dark-mode');
+      localStorage.setItem('urt-portfolio-theme', document.body.classList.contains('dark-mode') ? 'dark' : 'light');
+      updateThemeButton();
+    });
+
+    // Highlight the current section in the navigation
+    const sections = document.querySelectorAll('main section[id]');
+    const observer = new IntersectionObserver(entries => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          document.querySelectorAll('.nav-link').forEach(link => {
+            link.classList.toggle('active', link.getAttribute('href') === '#' + entry.target.id);
+          });
+        }
+      });
+    }, { rootMargin: '-35% 0px -55% 0px' });
+    sections.forEach(section => observer.observe(section));
+
+    // Contact form: opens a pre-filled email without exposing an email-service key
+    document.getElementById('contactForm').addEventListener('submit', event => {
+      event.preventDefault();
+      const name = document.getElementById('name').value.trim();
+      const email = document.getElementById('email').value.trim();
+      const message = document.getElementById('message').value.trim();
+      const subject = encodeURIComponent('Portfolio contact from ' + name);
+      const body = encodeURIComponent('Name: ' + name + '\nEmail: ' + email + '\n\n' + message);
+      document.getElementById('formMessage').textContent = 'Opening your email app…';
+      window.location.href = 'mailto:ummerubaiya667@gmail.com?subject=' + subject + '&body=' + body;
+    });
+
+    document.getElementById('year').textContent = new Date().getFullYear();
+  </script>
 </body>
 </html>
